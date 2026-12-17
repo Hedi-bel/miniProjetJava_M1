@@ -1,0 +1,6 @@
+# Copy this file to db.properties and fill in your local values.
+# DO NOT commit db.properties (keep it in .gitignore).
+
+db.url=jdbc:mysql://localhost:3306/stockmaster?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=YOUR_USER
+db.password=YOUR_PASSWORD

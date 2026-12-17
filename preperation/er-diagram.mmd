@@ -1,0 +1,81 @@
+erDiagram
+    CATEGORIE ||--o{ PRODUIT : "contains"
+    CLIENT ||--o{ FACTURE : "billed_to"
+    FACTURE ||--|{ LIGNE_FACTURE : "has"
+    PRODUIT ||--o{ LIGNE_FACTURE : "appears_in"
+    PRODUIT ||--o{ MOUVEMENT_STOCK : "has"
+    FACTURE ||--o{ MOUVEMENT_STOCK : "optional_reference"
+
+    CATEGORIE {
+        int id_categorie PK
+        varchar libelle
+        varchar description
+        boolean actif
+    }
+
+    PRODUIT {
+        int id_produit PK
+        varchar reference UK
+        varchar nom
+        varchar description
+        decimal prix_achat
+        decimal prix_vente
+        int quantite_stock
+        int seuil_alerte
+        boolean actif
+        int id_categorie FK
+    }
+
+    CLIENT {
+        int id_client PK
+        varchar nom
+        varchar telephone
+        varchar email
+        varchar adresse
+    }
+
+    FOURNISSEUR {
+        int id_fournisseur PK
+        varchar nom
+        varchar telephone
+        varchar email
+        varchar adresse
+    }
+
+    FACTURE {
+        int id_facture PK
+        varchar numero_facture UK
+        datetime date_facture
+        int id_client FK
+        decimal total_ht
+        decimal montant_tva
+        decimal total_ttc
+        varchar statut
+    }
+
+    LIGNE_FACTURE {
+        int id_ligne PK
+        int id_facture FK
+        int id_produit FK
+        int quantite
+        decimal prix_unitaire
+        decimal montant_ligne
+    }
+
+    MOUVEMENT_STOCK {
+        int id_mouvement PK
+        int id_produit FK
+        varchar type_mouvement
+        int quantite
+        datetime date_mouvement
+        varchar motif
+        int id_facture FK
+    }
+
+    UTILISATEUR {
+        int id_utilisateur PK
+        varchar login UK
+        varchar mot_de_passe_hash
+        varchar role
+        boolean actif
+    }

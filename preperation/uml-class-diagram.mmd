@@ -1,0 +1,134 @@
+classDiagram
+    direction TB
+
+    class User {
+        +int id
+        +String login
+        +String passwordHash
+        +String role
+        +boolean active
+    }
+
+    class Category {
+        +int id
+        +String label
+        +String description
+        +boolean active
+    }
+
+    class Product {
+        +int id
+        +String reference
+        +String name
+        +String description
+        +BigDecimal purchasePrice
+        +BigDecimal salePrice
+        +int stockQty
+        +int minAlertThreshold
+        +boolean active
+    }
+
+    class Customer {
+        +int id
+        +String name
+        +String phone
+        +String email
+        +String address
+    }
+
+    class Supplier {
+        +int id
+        +String name
+        +String phone
+        +String email
+        +String address
+    }
+
+    class Invoice {
+        +int id
+        +String invoiceNumber
+        +LocalDateTime invoiceDate
+        +BigDecimal totalHt
+        +BigDecimal vatAmount
+        +BigDecimal totalTtc
+        +String status
+    }
+
+    class InvoiceLine {
+        +int id
+        +int quantity
+        +BigDecimal unitPrice
+        +BigDecimal lineAmount
+    }
+
+    class StockMovement {
+        +int id
+        +String movementType
+        +int quantity
+        +LocalDateTime movementDate
+        +String reason
+        +Integer invoiceIdRef
+    }
+
+    class ProductService {
+        +addProduct(Product)
+        +updateProduct(Product)
+        +searchProducts(query)
+        +deactivateProduct(id)
+        +listLowStock()
+    }
+
+    class StockService {
+        +recordEntry(productId, qty, reason, supplierId)
+        +recordExit(productId, qty, reason, invoiceId)
+        +recordAdjustment(productId, qtyDelta, reason)
+    }
+
+    class InventoryService {
+        +listInventoryView()
+        +validateAdjustment(productId, physicalQty, reason)
+    }
+
+    class InvoiceService {
+        +createInvoiceDraft(customerId)
+        +addLine(invoice, productId, qty)
+        +removeLine(invoiceLineId)
+        +validateInvoice(invoice) bool
+        +listInvoices()
+    }
+
+    class ProductDAO {
+        +findById(id) Product
+        +findByReference(ref) Product
+        +findAll() List~Product~
+        +save(Product)
+        +update(Product)
+    }
+
+    class InvoiceDAO {
+        +saveInvoiceWithLines(Invoice) int
+        +findById(id) Invoice
+        +findAll() List~Invoice~
+    }
+
+    class MovementStockDAO {
+        +save(StockMovement)
+        +findByProduct(productId) List~StockMovement~
+    }
+
+    Category "1" --> "0..*" Product : contains
+    Customer "1" --> "0..*" Invoice : billed to
+    Invoice "1" *-- "1..*" InvoiceLine : has
+    Product "1" --> "0..*" InvoiceLine : referenced by
+    Product "1" --> "0..*" StockMovement : tracks
+    Invoice "0..1" <-- "0..*" StockMovement : optional link
+
+    InvoiceService ..> InvoiceDAO : uses
+    InvoiceService ..> ProductDAO : uses
+    InvoiceService ..> MovementStockDAO : uses
+    InvoiceService ..> StockService : coordinates
+    StockService ..> ProductDAO : uses
+    StockService ..> MovementStockDAO : uses
+    InventoryService ..> ProductDAO : uses
+    InventoryService ..> StockService : uses
+    ProductService ..> ProductDAO : uses

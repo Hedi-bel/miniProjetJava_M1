@@ -1,0 +1,28 @@
+flowchart LR
+    Staff(["Staff / User"])
+
+    subgraph StockMaster["StockMaster (Desktop)"]
+        UC1["Login"]
+        UC2["Manage categories"]
+        UC3["Manage products"]
+        UC4["Manage customers"]
+        UC5["Manage suppliers"]
+        UC6["Record stock movements (in/out/adjustment)"]
+        UC7["Run physical inventory & validate adjustment"]
+        UC8["Create & validate invoice"]
+        UC9["View invoice history / details"]
+        UC10["View dashboard & low-stock alerts"]
+        UC11["View stock movement history"]
+    end
+
+    Staff --> UC1
+    Staff --> UC2
+    Staff --> UC3
+    Staff --> UC4
+    Staff --> UC5
+    Staff --> UC6
+    Staff --> UC7
+    Staff --> UC8
+    Staff --> UC9
+    Staff --> UC10
+    Staff --> UC11
