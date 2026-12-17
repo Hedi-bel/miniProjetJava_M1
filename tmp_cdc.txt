@@ -1,0 +1,787 @@
+CAHIER DES CHARGES DU MINI-PROJET
+StockMaster
+ — Application desktop de gestion de stock et de facturation
+Formation :
+ 1ʳᵉ année du Master MP2L
+Module :
+ Programmation orientée objet et bases de données
+Tuteur :
+ Sahbi Bahroun — Maître de Conférences en informatique
+Institutions :
+ Université Virtuelle de Tunis et Institut Supérieur d’Informatique
+Technologies :
+ Java, 
+JavaFX
+, JDBC, MySQL et 
+Maven
+1. Présentation générale
+1.1. Contexte
+La gestion informatisée des stocks constitue une application concrète des concepts de programmation orientée objet, de bases de données relationnelles et de développement d’interfaces graphiques.
+Le mini-projet consiste à concevoir et développer une application desktop permettant à une petite entreprise de gérer son catalogue de produits, ses clients, ses fournisseurs, les mouvements de stock, les inventaires et les factures.
+L’application devra disposer d’une interface graphique réalisée avec 
+JavaFX
+, d’une logique métier développée en Java et d’une base de données MySQL.
+1.2. Problématique
+Une gestion manuelle des stocks peut entraîner des erreurs de quantité, des difficultés de suivi des ventes, des incohérences entre les factures et les stocks ainsi qu’une absence d’historique fiable.
+L’application devra centraliser les informations et garantir la cohérence entre les opérations commerciales et les quantités enregistrées dans la base de données.
+1.3. Objectif général
+Réaliser une application desktop fonctionnelle de gestion de stock et de facturation en mobilisant les principes de la programmation orientée objet, les interfaces 
+JavaFX
+, l’accès aux bases de données relationnelles et les transactions SQL.
+1.4. Objectifs pédagogiques
+À l’issue du projet, l’étudiant devra être capable de :
+Concevoir des classes Java représentant des objets métier.
+Appliquer l’encapsulation, la composition, l’héritage lorsque cela est pertinent et la séparation des responsabilités.
+Créer une interface desktop avec 
+JavaFX
+.
+Organiser une application selon une architecture en couches.
+Concevoir un schéma relationnel MySQL et définir les clés primaires et étrangères.
+Manipuler les données avec JDBC et des requêtes préparées.
+Gérer les transactions et les erreurs.
+Réaliser des tests fonctionnels.
+Documenter, exécuter et présenter une application complète.
+2. Périmètre fonctionnel
+L’application devra comporter les modules suivants :
+Authentification et navigation.
+Gestion des catégories.
+Gestion des produits.
+Gestion des clients.
+Gestion des fournisseurs.
+Entrées, sorties et ajustements de stock.
+Inventaire physique.
+Création et consultation des factures.
+Mise à jour automatique du stock après validation d’une vente.
+Tableau de bord et alertes de stock faible.
+La gestion des achats, des paiements en ligne, de la comptabilité complète et du déploiement multi-utilisateur en réseau ne fait pas partie du périmètre obligatoire.
+3. Environnement technique
+3.1. Outils à installer
+Outil
+Utilité
+JDK
+Compiler et exécuter le code Java
+IntelliJ
+ IDEA, Eclipse ou VS Code
+Éditer, compiler, déboguer et exécuter le projet
+JavaFX
+Construire les interfaces graphiques
+Scene
+ 
+Builder
+ (facultatif)
+Concevoir visuellement les interfaces FXML
+MySQL Server
+Stocker les données relationnelles
+MySQL 
+Workbench
+Administrer la base et exécuter les requêtes SQL
+Maven
+Gérer les dépendances et construire le projet
+MySQL 
+Connector
+/J
+Connecter Java à MySQL par JDBC
+Git (recommandé)
+Versionner
+ le code source
+Le projet devra utiliser une version du JDK compatible avec la version de 
+JavaFX
+ retenue. La configuration 
+Maven
+ est recommandée afin de simplifier la gestion des bibliothèques 
+JavaFX
+ et du pilote JDBC.
+Documentation 
+JavaFX
+ : 
+https://openjfx.io/openjfx-docs/
+Documentation MySQL 
+Connector
+/J : 
+https://dev.mysql.com/doc/connector-j/en/
+3.2. Contraintes techniques
+L’interface devra être réalisée avec 
+JavaFX
+.
+Le langage principal sera Java.
+Le SGBD sera MySQL.
+Les échanges avec la base devront passer par JDBC ou une couche d’accès équivalente.
+Les requêtes SQL devront être paramétrées.
+Le code devra être organisé en packages.
+Les règles métier ne devront pas être placées directement dans les contrôleurs 
+JavaFX
+.
+Les montants monétaires devront être représentés avec 
+BigDecimal
+.
+Les erreurs devront être traitées avec des messages compréhensibles.
+4. Description détaillée des fonctionnalités
+4.1. Authentification et navigation
+L’application proposera un écran de connexion avec les champs identifiant et mot de passe.
+Fonctionnalités attendues :
+Vérifier les informations de connexion.
+Afficher un message en cas d’échec.
+Ouvrir le tableau de bord en cas de succès.
+Proposer une navigation entre les différents modules.
+Permettre la déconnexion.
+Pour un prototype pédagogique, un compte de démonstration peut être fourni. Les mots de passe ne devront pas être stockés en clair dans la base de données.
+4.2. Gestion des catégories
+L’utilisateur pourra :
+Ajouter une catégorie.
+Modifier son libellé.
+Consulter les catégories existantes.
+Rechercher une catégorie.
+Désactiver une catégorie lorsqu’elle n’est plus utilisée.
+Une catégorie ne devra pas être supprimée si cette suppression compromet l’intégrité des produits associés.
+4.3. Gestion des produits
+Chaque produit devra comporter au minimum :
+Un identifiant.
+Une référence unique.
+Un nom.
+Une description facultative.
+Une catégorie.
+Un prix d’achat.
+Un prix de vente.
+Une quantité en stock.
+Un seuil minimal d’alerte.
+Un état actif ou inactif.
+Opérations à réaliser :
+Ajouter un produit.
+Modifier ses informations.
+Rechercher un produit par référence ou nom.
+Afficher la liste des produits.
+Consulter sa fiche.
+Désactiver un produit.
+Afficher les produits dont le stock est inférieur ou égal au seuil minimal.
+Contrôles obligatoires :
+La référence ne doit pas être vide ni dupliquée.
+Les prix ne doivent pas être négatifs.
+Le seuil minimal ne doit pas être négatif.
+La quantité initiale devra être introduite par une opération de stock traçable plutôt que modifiée arbitrairement.
+4.4. Gestion des clients
+Chaque client comportera :
+Un identifiant.
+Un nom ou une raison sociale.
+Un numéro de téléphone facultatif.
+Une adresse électronique facultative.
+Une adresse facultative.
+L’utilisateur pourra ajouter, modifier, rechercher et consulter les clients.
+Une facture devra être associée à un client, y compris à un client comptant prévu pour les ventes sans fiche client détaillée.
+4.5. Gestion des fournisseurs
+Chaque fournisseur comportera un identifiant, un nom ou une raison sociale, des coordonnées et une adresse facultative.
+Les opérations demandées sont l’ajout, la modification, la recherche et la consultation.
+Le module devra permettre de sélectionner un fournisseur lors de l’enregistrement d’une entrée de stock.
+4.6. Entrées et sorties de stock
+L’application devra enregistrer les mouvements qui modifient les quantités disponibles.
+Types de mouvements :
+Entrée : réception ou ajout de marchandises.
+Sortie : retrait de marchandises selon une opération autorisée.
+Ajustement positif ou négatif : correction validée après inventaire.
+Chaque mouvement devra comporter :
+Un identifiant.
+Le produit concerné.
+Le type de mouvement.
+La quantité.
+La date et l’heure.
+Un motif.
+La référence éventuelle de la facture ou de l’opération associée.
+Règles :
+Une quantité de mouvement doit être strictement positive ; le sens est défini par le type.
+Une sortie ne doit pas provoquer un stock négatif.
+Chaque mouvement validé doit être conservé dans l’historique.
+La quantité courante devra rester cohérente avec les mouvements enregistrés.
+Les opérations annulées ne devront pas effacer silencieusement l’historique : une opération inverse ou une procédure d’annulation contrôlée devra être prévue.
+4.7. Inventaire physique
+L’écran d’inventaire devra afficher :
+La référence du produit.
+Le nom du produit.
+La quantité théorique.
+La quantité physique saisie.
+L’écart calculé.
+Le motif de l’écart.
+L’écart sera calculé comme suit :
+Écart = Quantité physique − Quantité théorique
+Exemple : la quantité théorique est de 25 unités et le comptage physique donne 23 unités. L’écart est de −2 unités.
+Après validation, l’application devra enregistrer un mouvement d’ajustement et actualiser le stock. La validation devra être réservée à une action explicite de l’utilisateur.
+4.8. Création et gestion des factures
+L’écran de facturation devra permettre de :
+Sélectionner un client.
+Ajouter plusieurs produits.
+Saisir une quantité pour chaque produit.
+Afficher le prix unitaire.
+Calculer automatiquement les montants.
+Retirer une ligne avant validation.
+Afficher le total HT, la TVA et le total TTC.
+Valider la facture.
+Consulter les factures enregistrées.
+Afficher ou imprimer une facture.
+Chaque facture devra posséder un numéro unique, une date, un client, ses lignes et ses totaux.
+Formules :
+Montant d’une ligne = Quantité × Prix unitaire
+Total HT = Somme des montants des lignes HT
+Montant TVA = Total HT × Taux de TVA
+Total TTC = Total HT + Montant TVA
+Le taux de TVA devra être configurable ou explicitement défini pour le prototype. Il ne devra pas être supposé applicable à toutes les situations fiscales réelles.
+Les prix appliqués à une facture devront être conservés dans ses lignes afin qu’une modification ultérieure du prix catalogue ne modifie pas les anciennes factures.
+4.9. Mise à jour du stock après validation d’une facture
+La validation d’une facture constitue une opération critique.
+Lors de cette validation, le programme devra :
+Vérifier que la facture contient au moins une ligne.
+Vérifier les quantités et les prix.
+Vérifier que chaque produit existe et est actif.
+Vérifier que le stock disponible est suffisant pour chaque ligne.
+Enregistrer l’en-tête de facture.
+Enregistrer les lignes de facture.
+Décrémenter les stocks.
+Enregistrer les mouvements de sortie correspondants.
+Valider la transaction SQL.
+Si une étape échoue, la transaction devra être annulée : aucune facture partiellement enregistrée ne devra être laissée en base.
+Exemple : le stock d’un produit est de 10 unités. Une facture demande 3 unités. Après validation, le stock devient 7. Si le stock disponible est de 2 unités et que la facture en demande 3, la validation doit être refusée.
+4.10. Tableau de bord
+Le tableau de bord devra présenter :
+Le nombre de produits actifs.
+Le nombre de clients.
+Le nombre de factures.
+Le montant total des ventes sur une période choisie, si cette fonctionnalité est réalisée.
+La liste des produits en stock faible.
+Des raccourcis vers les opérations courantes.
+Les chiffres affichés devront provenir de la base de données.
+5. Interfaces graphiques à développer
+Les étudiants devront réaliser au minimum les écrans suivants.
+Écran 1 — Connexion
+Composants :
+Champ identifiant.
+Champ mot de passe.
+Bouton « Se connecter ».
+Zone de message d’erreur.
+Comportement attendu : une connexion invalide affiche un message sans ouvrir l’application principale.
+Écran 2 — Tableau de bord
+Composants :
+Menu de navigation.
+Indicateurs synthétiques.
+Tableau des produits en stock faible.
+Accès aux modules Produits, Clients, Fournisseurs, Stock, Inventaire et Factures.
+Écran 3 — Gestion des produits
+Composants :
+Tableau des produits.
+Champ de recherche.
+Champs de saisie du produit.
+Liste déroulante des catégories.
+Boutons « Ajouter », « Modifier », « Effacer le formulaire » et « Rechercher ».
+Comportement attendu : après ajout ou modification, le tableau doit être actualisé.
+Écran 4 — Clients et fournisseurs
+Composants :
+Tableau des enregistrements.
+Formulaire de saisie.
+Champs de recherche.
+Boutons d’ajout et de modification.
+Écran 5 — Mouvements de stock
+Composants :
+Sélecteur du produit.
+Type de mouvement.
+Quantité.
+Motif.
+Tableau de l’historique.
+Bouton de validation.
+Écran 6 — Inventaire
+Composants :
+Liste des produits.
+Quantité théorique.
+Champ de quantité physique.
+Calcul automatique de l’écart.
+Champ de motif.
+Bouton de validation de l’ajustement.
+Écran 7 — Facturation
+Composants :
+Sélection du client.
+Recherche de produit.
+Tableau des lignes de facture.
+Quantité et prix unitaire.
+Totaux HT, TVA et TTC.
+Boutons « Ajouter une ligne », « Retirer une ligne », « Valider » et « Consulter les factures ».
+Écran 8 — Consultation d’une facture
+Composants :
+Numéro et date.
+Informations du client.
+Liste des lignes.
+Totaux.
+Bouton d’impression ou d’export, si cette fonctionnalité est retenue.
+Les interfaces devront être lisibles, cohérentes et redimensionnables. Les étudiants pourront utiliser FXML et 
+Scene
+ 
+Builder
+. Les captures d’écran finales seront incluses dans le rapport.
+6. Modèle de données proposé
+Le modèle relationnel devra comprendre au minimum les tables suivantes.
+6.1. Table 
+categorie
+id
+_categorie
+ : clé primaire.
+libelle
+ : libellé unique ou contrôlé.
+description
+ : facultatif.
+6.2. Table 
+produit
+id
+_produit
+ : clé primaire.
+reference
+ : référence unique.
+nom
+.
+description
+.
+id
+_categorie
+ : clé étrangère.
+prix
+_achat
+.
+prix
+_vente
+.
+quantite
+_stock
+.
+seuil
+_alerte
+.
+actif
+.
+6.3. Table 
+client
+id
+_client
+ : clé primaire.
+nom
+.
+telephone
+.
+email
+.
+adresse
+.
+6.4. Table 
+fournisseur
+id
+_fournisseur
+ : clé primaire.
+nom
+.
+telephone
+.
+email
+.
+adresse
+.
+6.5. Table 
+facture
+id
+_facture
+ : clé primaire.
+numero
+_facture
+ : unique.
+date
+_facture
+.
+id
+_client
+ : clé étrangère.
+total
+_ht
+.
+montant
+_tva
+.
+total
+_ttc
+.
+statut
+.
+6.6. Table 
+ligne_facture
+id
+_ligne
+ : clé primaire.
+id
+_facture
+ : clé étrangère.
+id
+_produit
+ : clé étrangère.
+quantite
+.
+prix
+_unitaire
+.
+montant
+_ligne
+.
+6.7. Table 
+mouvement_stock
+id
+_mouvement
+ : clé primaire.
+id
+_produit
+ : clé étrangère.
+type
+_mouvement
+.
+quantite
+.
+date
+_mouvement
+.
+motif
+.
+id
+_facture
+ : référence facultative.
+6.8. Table 
+utilisateur
+ (si l’authentification est implémentée)
+id
+_utilisateur
+ : clé primaire.
+login
+ : unique.
+mot
+_de_passe_hash
+.
+role
+.
+actif
+.
+6.9. Relations principales
+Une catégorie peut regrouper plusieurs produits.
+Un client peut posséder plusieurs factures.
+Une facture contient une ou plusieurs lignes.
+Un produit peut apparaître dans plusieurs lignes de facture.
+Un produit peut posséder plusieurs mouvements de stock.
+Une facture validée peut être associée à plusieurs mouvements de sortie.
+Les contraintes d’intégrité devront être définies dans MySQL. Les montants et prix devront utiliser des types décimaux adaptés. Les quantités devront respecter les contraintes métier.
+7. Architecture logicielle attendue
+Le projet devra séparer l’interface, la logique métier et l’accès aux données.
+Organisation indicative :
+model
+ : classes Produit, 
+Categorie
+, Client, Fournisseur, Facture, 
+LigneFacture
+ et 
+MouvementStock
+.
+controller
+ : contrôleurs 
+JavaFX
+.
+service
+ : règles métier et opérations transactionnelles.
+dao
+ : accès à MySQL.
+util
+ : connexion à la base, validation et utilitaires.
+view
+ ou 
+resources
+/
+fxml
+ : fichiers FXML.
+resources
+/
+css
+ : feuilles de style.
+Exemples de classes métier :
+Produit
+Client
+Fournisseur
+Facture
+LigneFacture
+MouvementStock
+Exemples de services :
+ProduitService
+StockService
+InventaireService
+FactureService
+Exemples de DAO :
+ProduitDAO
+ClientDAO
+FactureDAO
+MouvementStockDAO
+La classe 
+FactureService
+ devra coordonner l’enregistrement d’une facture et la mise à jour du stock au sein d’une même transaction.
+8. Exigences non fonctionnelles
+Fiabilité
+Les données devront rester cohérentes après chaque opération.
+Les erreurs SQL devront être gérées.
+Une opération échouée ne devra pas produire une facture partielle.
+Sécurité
+Les requêtes devront utiliser des paramètres JDBC.
+Les identifiants de connexion à MySQL ne devront pas être publiés dans le dépôt de code.
+Les mots de passe utilisateurs, si l’authentification est développée, devront être hachés.
+Ergonomie
+Les libellés devront être explicites.
+Les champs obligatoires devront être identifiables.
+Les erreurs de saisie devront être signalées.
+Les actions importantes, notamment la validation d’une facture, devront être clairement identifiées.
+Maintenabilité
+Le code devra être commenté lorsque cela est nécessaire.
+Les classes devront avoir des responsabilités cohérentes.
+Les contrôleurs 
+JavaFX
+ devront éviter de contenir directement les requêtes SQL.
+9. Scénarios de test obligatoires
+N°
+Scénario
+Résultat attendu
+T1
+Ajouter un produit valide
+Produit enregistré
+T2
+Ajouter une référence déjà utilisée
+Opération refusée
+T3
+Saisir un prix négatif
+Validation refusée
+T4
+Enregistrer une entrée de 10 unités
+Stock augmenté de 10
+T5
+Sortir une quantité supérieure au stock
+Opération refusée
+T6
+Réaliser un inventaire avec un écart
+Ajustement enregistré et stock actualisé
+T7
+Créer une facture avec stock suffisant
+Facture et lignes enregistrées
+T8
+Créer une facture sans ligne
+Validation refusée
+T9
+Vendre plus que le stock disponible
+Facture refusée
+T10
+Provoquer une erreur lors de l’enregistrement
+Transaction annulée
+T11
+Consulter l’historique d’un produit
+Mouvements affichés
+T12
+Modifier le prix catalogue après une vente
+Ancienne facture inchangée
+Les résultats des tests devront être présentés dans le rapport, avec des captures d’écran ou des tableaux de résultats.
+10. Organisation du travail
+Le projet peut être réalisé individuellement ou en petits groupes selon les consignes du tuteur.
+Phase 1 — Analyse et conception
+Étudier le cahier des charges.
+Identifier les acteurs et les fonctionnalités.
+Réaliser les diagrammes UML pertinents.
+Construire le modèle relationnel.
+Dessiner les maquettes des interfaces.
+Phase 2 — Configuration
+Installer le JDK et l’IDE.
+Configurer 
+JavaFX
+.
+Installer MySQL et créer la base.
+Configurer 
+Maven
+ et JDBC.
+Vérifier une première connexion à la base.
+Phase 3 — Développement
+Développer les classes métier.
+Développer les DAO.
+Réaliser les interfaces 
+JavaFX
+.
+Implémenter les opérations CRUD.
+Développer les mouvements de stock.
+Implémenter l’inventaire et la facturation transactionnelle.
+Phase 4 — Tests et finalisation
+Exécuter les tests.
+Corriger les anomalies.
+Préparer le jeu de données de démonstration.
+Rédiger le rapport.
+Préparer la démonstration finale.
+11. Livrables attendus
+Chaque groupe devra remettre :
+Le code source complet du projet.
+Le fichier 
+pom.xml
+.
+Le script SQL de création de la base et des tables.
+Un jeu de données de démonstration.
+Un diagramme de classes UML.
+Un modèle relationnel ou diagramme entité-association.
+Les captures d’écran des principales interfaces.
+Un rapport présentant l’architecture, les choix techniques et les tests.
+Un fichier README décrivant les prérequis et les étapes d’exécution.
+Une démonstration fonctionnelle de l’application.
+Le README devra expliquer comment configurer la connexion MySQL sans exposer de mot de passe personnel.
+12. Barème indicatif d’évaluation
+Critère
+Points
+Analyse, UML et conception de la base de données
+15
+Programmation orientée objet et architecture
+20
+Interfaces 
+JavaFX
+ et ergonomie
+15
+Connexion JDBC et opérations sur MySQL
+15
+Gestion du stock et inventaire
+15
+Facturation et transactions SQL
+10
+Tests, documentation et démonstration
+10
+Total
+100
+Une application visuellement réussie ne compensera pas une logique métier incorrecte. La cohérence du stock et la fiabilité de la facturation seront évaluées en priorité.
+13. 
+Travail demandé
+Le projet sera considéré comme fonctionnel lorsque l’utilisateur pourra :
+Lancer l’application desktop.
+Ajouter et rechercher des produits.
+Enregistrer une entrée de stock.
+Effectuer un inventaire et valider un ajustement.
+Créer une facture contenant plusieurs produits.
+Vérifier le calcul des totaux.
+Valider une facture et constater la diminution du stock.
+Consulter les factures et les mouvements enregistrés.
+Fermer puis relancer l’application sans perdre les données.
+Consigne finale :
+ le travail doit mettre en évidence la séparation entre interface graphique, logique métier et accès aux données. Toutes les opérations importantes devront être démontrées et testées devant le tuteur.
+Fonctionnalités à réaliser
+Module
+Travail demandé
+Authentification
+Connexion avec identifiant et mot de passe
+Produits
+Ajouter, modifier, rechercher, consulter et désactiver un produit
+Catégories
+Organiser les produits par catégorie
+Fournisseurs
+Gérer les fournisseurs et les informations de contact
+Clients
+Enregistrer et rechercher les clients
+Mouvements de stock
+Enregistrer les entrées, sorties et ajustements
+Inventaire
+Afficher le stock théorique, saisir le stock physique et calculer les écarts
+Facturation
+Créer une facture, ajouter plusieurs lignes et calculer les montants
+Mise à jour du stock
+Décrémenter le stock après validation d’une vente
+Historique
+Consulter les factures et les mouvements de stock
+Tableau de bord
+Afficher le nombre de produits, les alertes de stock faible et les ventes
+Interfaces à représenter dans le PDF
+Écran 1 — Tableau de bord
+Menu latéral, indicateurs clés, liste des produits en stock faible et accès rapide aux modules.
+Écran 2 — Gestion des produits
+Tableau des produits, recherche, formulaire d’ajout et modification, prix, quantité et seuil d’alerte.
+Écran 3 — Facturation
+Sélection du client, ajout de produits, quantité, prix unitaire, total HT, TVA, total TTC et validation.
+Écran 4 — Inventaire
+Quantité théorique, quantité physique, écart calculé et validation de l’ajustement.
+Ces visuels sont des références de conception. Les étudiants devront reproduire les interfaces avec 
+JavaFX
+, et non intégrer ces images dans l’application finale.
+Règles métier obligatoires
+Un produit possède une référence unique, un nom, une catégorie, un prix d’achat, un prix de vente, une quantité en stock et un seuil minimal.
+Une vente ne peut pas être validée si la quantité demandée dépasse le stock disponible.
+Une facture contient un en-tête et une ou plusieurs lignes de facture.
+La validation d’une facture et la diminution du stock doivent être réalisées dans une transaction SQL : en cas d’erreur, toutes les modifications doivent être annulées.
+Les montants doivent être calculés côté Java avec un type adapté aux valeurs monétaires, par exemple 
+BigDecimal
+.
+Chaque entrée, sortie ou correction de stock doit être traçable.
+Architecture technique recommandée
+Interface graphique — 
+JavaFX
+ / FXML
+Formulaires, tableaux, navigation, alertes
+Logique métier — Java orienté objet
+Produit, Client, Facture, 
+StockService
+, 
+FactureService
+Accès aux données — DAO / JDBC
+Requêtes préparées, transactions et gestion des erreurs
+Base de données MySQL
+produit
+, catégorie, client, fournisseur, facture, 
+ligne_facture
+, 
+mouvement_stock
+, utilisateur
+2. Contenu prévu pour le guide Word de configuration
+Le guide expliquera l’installation et la configuration dans cet ordre :
+Installer un JDK compatible avec la version de 
+JavaFX
+ choisie et vérifier les commandes 
+java -version
+ et 
+javac
+ -version
+.
+Installer l’IDE et ses extensions ou modules Java.
+Créer un projet Java avec 
+Maven
+.
+Ajouter les dépendances 
+JavaFX
+ (
+javafx-controls
+, 
+javafx-fxml
+) et le plugin 
+Maven
+ 
+JavaFX
+.
+Installer MySQL Server et un outil d’administration comme MySQL 
+Workbench
+.
+Créer la base 
+stockmaster
+ et importer le script SQL fourni.
+Ajouter le connecteur JDBC MySQL, de préférence comme dépendance 
+Maven
+.
+Configurer la connexion à la base de données et tester une requête.
+Créer une première fenêtre 
+JavaFX
+, puis exécuter l’application.
+Tester l’ajout d’un produit, une entrée en stock et la création d’une facture.
+La documentation officielle d’
+OpenJFX
+ couvre les configurations pour 
+IntelliJ
+ IDEA, Eclipse et VS Code, avec 
+Maven
+ et 
+Gradle
+. Le guide officiel 
+MySQL 
+Connector
+/J
+ explique l’ajout du pilote JDBC, notamment par 
+Maven
+. 
+Tuteur du mini-projet :
+ Sahbi Bahroun — Maître de Conférences en informatique
+Formation :
+ 1ʳᵉ année du Master MP2L
+Institutions :
+ Université Virtuelle de Tunis et Institut Supérieur d’Informatique
